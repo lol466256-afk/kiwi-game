@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥝 Kiwi Games — Сборник игр</title>
+    <style>
+        :root{--aero-blue:#87CEEB;--aero-green:#7CCD7C;--kiwi:#7CB342;--kiwi-dark:#558B2F;--glass:rgba(255,255,255,0.85);--shadow:0 10px 40px rgba(0,0,0,0.1)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:linear-gradient(180deg,#87CEEB 0%,#98FB98 50%,#7CCD7C 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;min-height:100vh}
+        .header{background:var(--glass);backdrop-filter:blur(15px);padding:12px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(255,255,255,0.6);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+        .logo{font-size:22px;font-weight:bold;color:var(--kiwi-dark)}.logo span{font-size:28px}
+        .nav{display:flex;gap:8px;flex-wrap:wrap}
+        .nav a{text-decoration:none;color:#333;font-weight:bold;font-size:14px;padding:6px 14px;border-radius:20px;transition:0.2s}
+        .nav a:hover{background:rgba(124,179,66,0.2);color:var(--kiwi-dark)}
+        .nav .btn-download{background:var(--kiwi);color:white!important;box-shadow:0 3px 10px rgba(124,179,66,0.3)}
+        .hero{max-width:750px;margin:40px auto;text-align:center;background:var(--glass);backdrop-filter:blur(10px);padding:50px 40px;border-radius:30px;box-shadow:var(--shadow);border:2px solid rgba(255,255,255,0.5)}
+        .hero .hero-icon{font-size:80px;margin-bottom:10px;animation:float 3s ease-in-out infinite}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .hero h1{font-size:32px;color:var(--kiwi-dark);margin-bottom:8px}
+        .tagline{font-size:16px;color:#555}.sub-tagline{font-size:13px;color:#888;margin-bottom:25px}
+        .download-box{background:white;border-radius:20px;padding:25px;margin:20px 0;box-shadow:0 5px 20px rgba(0,0,0,0.08);border:2px solid var(--kiwi)}
+        .download-btn{display:inline-block;padding:16px 45px;background:var(--kiwi);color:white;font-size:18px;font-weight:bold;border-radius:30px;text-decoration:none;cursor:pointer;margin-top:15px;box-shadow:0 6px 25px rgba(124,179,66,0.4);transition:0.2s}
+        .download-btn:hover{background:var(--kiwi-dark);transform:scale(1.05)}
+        .online-link{display:block;margin-top:15px;color:var(--kiwi);font-size:14px}
+        .section{max-width:750px;margin:30px auto;padding:0 20px}
+        .section h2{text-align:center;color:var(--kiwi-dark);font-size:22px;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid rgba(124,179,66,0.3)}
+        .games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .game-card{background:var(--glass);backdrop-filter:blur(5px);padding:16px;border-radius:18px;display:flex;align-items:center;gap:14px;border:2px solid rgba(255,255,255,0.5);transition:0.2s;cursor:pointer}
+        .game-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.1);border-color:var(--kiwi)}
+        .game-card .gc-icon{font-size:35px;width:45px;text-align:center}
+        .game-card .gc-info{font-size:14px}.game-card .gc-info b{display:block;color:#333}.game-card .gc-info span{font-size:12px;color:#888}
+        .video-box{background:var(--glass);backdrop-filter:blur(5px);padding:20px;border-radius:20px;border:2px solid rgba(255,255,255,0.5)}
+        .video-box video{max-width:100%;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,0.2)}
+        #player{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;background:#000}
+        #player iframe{width:100%;height:100%;border:none}
+        #close-btn{position:fixed;top:15px;right:15px;z-index:1000;background:#FF5252;color:white;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:14px;display:none}
+        .footer{text-align:center;padding:30px;color:#666;font-size:12px;margin-top:40px;background:rgba(255,255,255,0.3);border-top:1px solid rgba(255,255,255,0.5)}
+        @media(max-width:650px){.games-grid{grid-template-columns:1fr}.hero{padding:30px 20px;margin:20px}}
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo"><span>🥝</span> Kiwi Games</div>
+    <nav class="nav">
+        <a href="#download">💿 Скачать</a>
+        <a href="#video">🎬 Реклама</a>
+        <a href="#games">🎮 Игры</a>
+        <a href="Setup.exe" download class="btn-download">⬇ Setup.exe</a>
+    </nav>
+</header>
+
+<div class="hero" id="download">
+    <div class="hero-icon">🥝</div>
+    <h1>Kiwi Game Launcher</h1>
+    <p class="tagline">Сборник из 14 бесплатных 3D-игр</p>
+    <p class="sub-tagline">в стиле Frutiger Aero • для Windows 10/11</p>
+    <div class="download-box">
+        <div style="font-size:50px">💿</div>
+        <div style="font-size:18px;font-weight:bold;color:#333;margin:8px 0">Setup.exe</div>
+        <a href="Setup.exe" download class="download-btn">⬇ СКАЧАТЬ SETUP.EXE</a>
+    </div>
+    <a href="launcher.html" class="online-link">🌐 Или играть онлайн (launcher.html)</a>
+</div>
+
+<!-- РЕКЛАМА -->
+<div class="section" id="video" style="text-align:center;">
+    <h2>🎬 Реклама Kiwi Games</h2>
+    <div class="video-box">
+        <video controls width="560" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='315'%3E%3Crect fill='%2387CEEB' width='560' height='315'/%3E%3Ctext fill='white' font-size='40' font-family='Arial' text-anchor='middle' x='280' y='160'%3E🥝 Kiwi Games%3C/text%3E%3C/svg%3E">
+            <source src="Реклама.mp4" type="video/mp4">
+            Твой браузер не поддерживает видео.
+        </video>
+        <p style="margin-top:8px;font-size:12px;color:#888;">🎥 Снято с помощью ИИ • Kiwi Game Launcher</p>
+    </div>
+</div>
+
+<div class="section" id="games">
+    <h2>🎮 14 игр (кликай чтобы играть!)</h2>
+    <div class="games-grid">
+        <div class="game-card" onclick="playGame('аэро город.html')"><div class="gc-icon">🏙️</div><div class="gc-info"><b>Aero City 3D</b><span>Город с домом и магазином</span></div></div>
+        <div class="game-card" onclick="playGame('новая жизнь.html')"><div class="gc-icon">🏠</div><div class="gc-info"><b>Новая Жизнь</b><span>Симулятор подростка</span></div></div>
+        <div class="game-card" onclick="playGame('прогулка по офису гугл.html')"><div class="gc-icon">🏢</div><div class="gc-info"><b>Google Office</b><span>Прогулка по офису Google</span></div></div>
+        <div class="game-card" onclick="playGame('googleplex_2014.html')"><div class="gc-icon">🏢</div><div class="gc-info"><b>Googleplex 2014</b><span>Кампус Google + Android</span></div></div>
+        <div class="game-card" onclick="playGame('Париж 3D.html')"><div class="gc-icon">🗼</div><div class="gc-info"><b>Париж 3D</b><span>Круассаны, багеты, башня</span></div></div>
+        <div class="game-card" onclick="playGame('repair_shop_2013.html')"><div class="gc-icon">🔧</div><div class="gc-info"><b>Мастерская</b><span>Чини телефоны и ПК</span></div></div>
+        <div class="game-card" onclick="playGame('museum_keeper.html')"><div class="gc-icon">🏛️</div><div class="gc-info"><b>Хранитель музея</b><span>Артефакты Aero</span></div></div>
+        <div class="game-card" onclick="playGame('oddloop_dance.html')"><div class="gc-icon">🎵</div><div class="gc-info"><b>Oddloop Dance</b><span>Ритм-игра</span></div></div>
+        <div class="game-card" onclick="playGame('kiwi_os.html')"><div class="gc-icon">🥝</div><div class="gc-info"><b>Kiwi OS</b><span>Операционная система</span></div></div>
+        <div class="game-card" onclick="playGame('Aero Photo.html')"><div class="gc-icon">✨</div><div class="gc-info"><b>Aero Photo</b><span>Создатель обоев</span></div></div>
+        <div class="game-card" onclick="playGame('store_sim.html')"><div class="gc-icon">🛒</div><div class="gc-info"><b>Симулятор магазина</b><span>Покупай и продавай</span></div></div>
+        <div class="game-card" onclick="playGame('svyaznoy_3d.html')"><div class="gc-icon">📱</div><div class="gc-info"><b>Связной 3D</b><span>Магазин электроники</span></div></div>
+        <div class="game-card" onclick="playGame('tc_2013_v2.html')"><div class="gc-icon">🏬</div><div class="gc-info"><b>ТЦ 2013</b><span>5 магазинов внутри</span></div></div>
+        <div class="game-card" onclick="playGame('breakfast_sim.html')"><div class="gc-icon">🍳</div><div class="gc-info"><b>Симулятор завтрака</b><span>Готовь и ешь!</span></div></div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>🥝 Kiwi Games © 2026 | Создано Лёхой и DeepSeek</p>
+    <p>Все игры — бесплатные HTML-файлы. Делись с друзьями!</p>
+    <p style="margin-top:8px">📁 C:\Users\User\Desktop\киви геймс</p>
+</div>
+
+<div id="player"><iframe id="gameFrame" src=""></iframe></div>
+<button id="close-btn" onclick="closePlayer()">✕ ЗАКРЫТЬ</button>
+
+<script>
+function playGame(file){
+    document.getElementById('player').style.display='block';
+    document.getElementById('close-btn').style.display='block';
+    document.getElementById('gameFrame').src=file;
+}
+function closePlayer(){
+    document.getElementById('player').style.display='none';
+    document.getElementById('close-btn').style.display='none';
+    document.getElementById('gameFrame').src='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlayer()});
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Aero Photo — Создатель обоев</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#1a1a2e;font-family:'Segoe UI',Tahoma;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px}
+        .app{width:650px;background:white;border-radius:20px;padding:20px;box-shadow:0 0 40px rgba(0,150,255,0.4);border:3px solid #87CEEB}
+        .header{text-align:center;margin-bottom:15px}
+        .header h1{color:#2E7D32;font-size:20px}
+        .canvas-container{text-align:center;margin-bottom:15px}
+        canvas{border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.2);max-width:100%}
+        .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:15px}
+        .controls button{padding:10px;font-size:13px;font-weight:bold;border:2px solid #87CEEB;border-radius:8px;cursor:pointer;background:white;transition:0.2s}
+        .controls button:hover{background:#87CEEB;color:white}
+        .controls button.active{background:#4CAF50;color:white;border-color:#4CAF50}
+        .sliders{margin-bottom:15px}
+        .sliders label{display:block;font-size:13px;font-weight:bold;margin:5px 0 2px 0}
+        .sliders input{width:100%}
+        .save-btn{display:block;width:100%;padding:12px;font-size:16px;font-weight:bold;background:#4CAF50;color:white;border:none;border-radius:10px;cursor:pointer}
+        .save-btn:hover{background:#2E7D32}
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="header"><h1>✨ Frutiger Aero Photo</h1><p style="color:#666;font-size:13px;">Создавай обои в стиле Aero</p></div>
+    <div class="canvas-container"><canvas id="canvas" width="500" height="350"></canvas></div>
+    <div class="controls">
+        <button onclick="addElement('bubble')" id="btn-bubble">🫧 Пузыри</button>
+        <button onclick="addElement('fish')" id="btn-fish">🐠 Рыбки</button>
+        <button onclick="addElement('grass')" id="btn-grass">🌿 Трава</button>
+        <button onclick="addElement('sun')" id="btn-sun">☀️ Солнце</button>
+        <button onclick="addElement('cloud')" id="btn-cloud">☁️ Облака</button>
+        <button onclick="addElement('star')" id="btn-star">✨ Блик</button>
+    </div>
+    <div class="sliders">
+        <label>🫧 Размер пузырей: <span id="bubble-size-val">30</span></label>
+        <input type="range" id="bubble-size" min="10" max="80" value="30" oninput="updateSize()">
+        <label>🎨 Яркость: <span id="brightness-val">80</span>%</label>
+        <input type="range" id="brightness" min="20" max="100" value="80" oninput="updateBrightness()">
+    </div>
+    <button class="save-btn" onclick="saveImage()">📸 Сохранить как картинку</button>
+</div>
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let elements=[];
+let bubbleSize=30,brightness=80;
+let activeElement=null;
+
+function drawBackground(){
+    const grad=ctx.createLinearGradient(0,0,0,canvas.height);
+    grad.addColorStop(0,'#87CEEB');grad.addColorStop(0.6,'#98FB98');grad.addColorStop(1,'#7CCD7C');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);
+    // Солнце по умолчанию
+    ctx.fillStyle='rgba(255,255,255,'+(brightness/200)+')';
+    ctx.beginPath();ctx.arc(canvas.width-60,60,40,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#FFF9C4';ctx.beginPath();ctx.arc(canvas.width-60,60,30,0,Math.PI*2);ctx.fill();
+}
+
+function drawAll(){
+    drawBackground();
+    elements.forEach(e=>{
+        ctx.globalAlpha=e.opacity||0.7;
+        if(e.type==='bubble'){
+            ctx.fillStyle='rgba(255,255,255,0.5)';ctx.strokeStyle='rgba(255,255,255,0.8)';ctx.lineWidth=2;
+            ctx.beginPath();ctx.arc(e.x,e.y,e.size,0,Math.PI*2);ctx.fill();ctx.stroke();
+            // Блик
+            ctx.fillStyle='white';ctx.beginPath();ctx.arc(e.x-e.size*0.3,e.y-e.size*0.3,e.size*0.2,0,Math.PI*2);ctx.fill();
+        }else if(e.type==='fish'){
+            ctx.fillStyle='#FF9800';ctx.beginPath();ctx.ellipse(e.x,e.y,e.size,e.size*0.5,0,0,Math.PI*2);ctx.fill();
+            ctx.fillStyle='#333';ctx.beginPath();ctx.arc(e.x-e.size*0.6,e.y-e.size*0.1,2,0,Math.PI*2);ctx.fill();
+            // Хвост
+            ctx.fillStyle='#FF9800';ctx.beginPath();ctx.moveTo(e.x-e.size,e.y);ctx.lineTo(e.x-e.size*1.5,e.y-e.size*0.4);ctx.lineTo(e.x-e.size*1.5,e.y+e.size*0.4);ctx.fill();
+        }else if(e.type==='grass'){
+            ctx.strokeStyle='#66BB6A';ctx.lineWidth=2;
+            for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(e.x+i*10,e.y);ctx.lineTo(e.x+i*10-3,e.y-e.size);ctx.stroke()}
+        }else if(e.type==='sun'){
+            ctx.fillStyle='#FFF9C4';ctx.beginPath();ctx.arc(e.x,e.y,e.size,0,Math.PI*2);ctx.fill();
+        }else if(e.type==='cloud'){
+            ctx.fillStyle='white';[
+                [0,0,e.size],[e.size*0.6,e.size*0.2,e.size*0.7],[e.size*1.2,0,e.size*0.6]
+            ].forEach(c=>{ctx.beginPath();ctx.arc(e.x+c[0],e.y+c[1],c[2],0,Math.PI*2);ctx.fill()});
+        }else if(e.type==='star'){
+            ctx.fillStyle='white';ctx.beginPath();
+            for(let i=0;i<4;i++){
+                const angle=Math.PI/2*i;const dx=Math.cos(angle)*e.size;const dy=Math.sin(angle)*e.size*0.4;
+                ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+dx,e.y+dy);
+            }
+            ctx.fill();
+        }
+        ctx.globalAlpha=1;
+    });
+}
+
+function addElement(type){
+    activeElement=type;
+    const el={type,x:Math.random()*canvas.width*0.7+50,y:Math.random()*canvas.height*0.7+30,size:bubbleSize,opacity:0.7};
+    elements.push(el);drawAll();
+}
+
+canvas.addEventListener('click',e=>{
+    if(!activeElement)return;
+    const rect=canvas.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const el={type:activeElement,x,y,size:bubbleSize,opacity:0.7};
+    elements.push(el);drawAll();
+});
+
+function updateSize(){bubbleSize=parseInt(document.getElementById('bubble-size').value);document.getElementById('bubble-size-val').textContent=bubbleSize;drawAll()}
+function updateBrightness(){brightness=parseInt(document.getElementById('brightness').value);document.getElementById('brightness-val').textContent=brightness;drawAll()}
+function saveImage(){
+    const link=document.createElement('a');link.download='aero_wallpaper.png';
+    link.href=canvas.toDataURL();link.click();
+}
+drawAll();
+
+// Подсветка активной кнопки
+document.querySelectorAll('.controls button').forEach(b=>b.addEventListener('click',function(){
+    document.querySelectorAll('.controls button').forEach(bb=>bb.classList.remove('active'));
+    this.classList.add('active');
+}));
+</script>
+</body>
+</html>
